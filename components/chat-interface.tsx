@@ -1,5 +1,5 @@
 import { ChatMessage, DocumentMetadata } from "@/lib/types";
-import { useRef, useState } from "react";
+import { useState } from "react";
 import { Card } from "./ui/card";
 import { FileText, Loader2, Send } from "lucide-react";
 import { Button } from "./ui/button";
@@ -19,7 +19,6 @@ export function ChatInterface({
 }: ChatInterfaceProps) {
   const [messages, setMessages] = useState<ChatMessage[]>([]);
   const [input, setInput] = useState<string>("");
-  const scrolLRef = useRef<HTMLDivElement>(null);
 
   const handleSend = async () => {
     if (!input.trim() || loading || !currentDocument) return;
